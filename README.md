@@ -1,9 +1,9 @@
-# TelecomX-Churn-Analysis
-# 📊 TelecomX -- Análisis de Evasión de Clientes (Churn Analysis)
+# 📊 TelecomX -- Análisis y Predicción de Cancelación de Clientes (Churn)
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Python](https://img.shields.io/badge/Python-3.x-blue) ![Machine
+Learning](https://img.shields.io/badge/Machine-Learning-green)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-yellow)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-orange)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange)
 ![Status](https://img.shields.io/badge/Project-Completed-success)
 
 ------------------------------------------------------------------------
@@ -15,66 +15,67 @@
 3.  Estructura del Proyecto\
 4.  Dataset\
 5.  Tecnologías Utilizadas\
-6.  Instalación y Ejecución\
-7.  Preparación y Limpieza de Datos\
-8.  Análisis Exploratorio de Datos\
-9.  Visualizaciones\
-10. Insights Principales\
-11. Recomendaciones Estratégicas\
-12. Posibles Problemas y Soluciones\
-13. Contribuciones\
-14. Licencia\
+6.  Preparación y Limpieza de Datos\
+7.  Análisis Exploratorio de Datos (EDA)\
+8.  Preparación para Machine Learning\
+9.  Modelos Predictivos\
+10. Evaluación de Modelos\
+11. Variables más relevantes para la cancelación\
+12. Insights del negocio\
+13. Estrategias de retención\
+14. Cómo ejecutar el proyecto\
 15. Autor
 
 ------------------------------------------------------------------------
 
 # 📌 Descripción del Proyecto
 
-La **evasión de clientes (Churn)** es uno de los principales desafíos en
-las empresas de telecomunicaciones. Cuando un cliente cancela su
-servicio, la empresa pierde ingresos y aumenta el costo de adquisición
-de nuevos clientes.
+La evasión de clientes (**Churn**) representa uno de los mayores
+desafíos para las empresas de telecomunicaciones. Cuando un cliente
+cancela su servicio, la empresa pierde ingresos y aumenta el costo de
+adquirir nuevos clientes.
 
 Este proyecto analiza los datos de clientes de **TelecomX** con el
-objetivo de identificar patrones asociados con la cancelación del
-servicio. A través de técnicas de **limpieza de datos, análisis
-exploratorio y visualización**, se busca comprender el comportamiento de
-los clientes y detectar factores que influyen en la evasión.
+objetivo de identificar los factores que influyen en la cancelación del
+servicio y desarrollar modelos de **Machine Learning** que permitan
+predecir qué clientes tienen mayor probabilidad de abandonar la
+compañía.
 
-El análisis fue desarrollado utilizando **Python en Google Colab**,
-aplicando herramientas comunes en ciencia de datos.
+El análisis incluye:
+
+-   Limpieza y preparación de datos\
+-   Análisis exploratorio de datos (EDA)\
+-   Ingeniería de variables\
+-   Construcción de modelos predictivos\
+-   Evaluación del desempeño de los modelos
 
 ------------------------------------------------------------------------
 
 # 🎯 Objetivos
 
--   Comprender el comportamiento de los clientes de TelecomX.
--   Identificar factores asociados con la **evasión de clientes
-    (Churn)**.
--   Realizar **limpieza y transformación de datos** para mejorar la
-    calidad del dataset.
--   Desarrollar un **Análisis Exploratorio de Datos (EDA)**.
--   Generar **visualizaciones que permitan identificar patrones
-    relevantes**.
--   Proponer **recomendaciones estratégicas para mejorar la retención de
-    clientes**.
+Los principales objetivos del proyecto son:
+
+-   Analizar el comportamiento de los clientes de TelecomX.
+-   Identificar los factores que influyen en la cancelación del
+    servicio.
+-   Preparar los datos para su uso en modelos de Machine Learning.
+-   Desarrollar modelos predictivos capaces de estimar la probabilidad
+    de churn.
+-   Evaluar el desempeño de distintos algoritmos.
+-   Proponer estrategias de retención basadas en los resultados
+    obtenidos.
 
 ------------------------------------------------------------------------
 
 # 📂 Estructura del Proyecto
 
-TelecomX-Churn-Analysis │ ├── TelecomX_Analysis.ipynb\
-│ Notebook principal con: │ - Importación de datos\
-│ - Limpieza y transformación\
-│ - Análisis exploratorio\
-│ - Visualizaciones\
-│ - Conclusiones\
-│ ├── TelecomX_Data.json\
-│ Dataset original utilizado para el análisis\
-│ ├── TelecomX_diccionario.md\
-│ Diccionario de datos con descripción de las variables\
-│ └── README.md\
-Documentación completa del proyecto
+TelecomX-Churn-Analysis │ ├── TelecomX_Analysis.ipynb │ Notebook
+principal con todo el análisis: │ - Limpieza de datos │ - Análisis
+exploratorio │ - Preparación para Machine Learning │ - Entrenamiento de
+modelos │ - Evaluación de resultados │ ├── TelecomX_datos_limpios.xlsx │
+Dataset procesado listo para modelos predictivos │ ├──
+TelecomX_diccionario.md │ Diccionario de datos con la descripción de
+variables │ └── README.md Documentación del proyecto
 
 ------------------------------------------------------------------------
 
@@ -83,30 +84,19 @@ Documentación completa del proyecto
 El dataset contiene información sobre los clientes de TelecomX,
 incluyendo:
 
--   Información demográfica
+-   Datos demográficos
 -   Servicios contratados
--   Facturación
+-   Información de facturación
 -   Tipo de contrato
 -   Método de pago
--   Indicador de cancelación del servicio
+-   Cancelación del servicio
 
-## Variables principales
+### Variable objetivo
 
-  Variable          Descripción
-  ----------------- -----------------------------------------------------
-  customerID        Identificador único del cliente
-  gender            Género del cliente
-  SeniorCitizen     Indica si el cliente es adulto mayor
-  Partner           Indica si el cliente tiene pareja
-  Dependents        Indica si el cliente tiene dependientes
-  tenure            Tiempo que el cliente ha permanecido con la empresa
-  PhoneService      Servicio telefónico
-  InternetService   Tipo de servicio de internet
-  Contract          Tipo de contrato
-  PaymentMethod     Método de pago
-  MonthlyCharges    Cargo mensual
-  TotalCharges      Total pagado por el cliente
-  Churn             Indica si el cliente canceló el servicio
+Churn
+
+0 → Cliente permanece\
+1 → Cliente cancela el servicio
 
 ------------------------------------------------------------------------
 
@@ -114,161 +104,207 @@ incluyendo:
 
 Este proyecto fue desarrollado utilizando:
 
--   Python 3
+-   Python
 -   Google Colab
 -   Pandas
+-   Numpy
 -   Matplotlib
-
-------------------------------------------------------------------------
-
-# ⚙ Instalación y Ejecución
-
-## 1️⃣ Clonar el repositorio
-
-git clone https://github.com/Almarante12/TelecomX-Churn-Analysis.git
-
-## 2️⃣ Instalar dependencias
-
-pip install pandas matplotlib
-
-## 3️⃣ Ejecutar el proyecto
-
-Abrir el archivo:
-
-TelecomX_Analysis.ipynb
-
-y ejecutarlo en **Google Colab o Jupyter Notebook**.
+-   Seaborn
+-   Scikit-Learn
 
 ------------------------------------------------------------------------
 
 # 🧹 Preparación y Limpieza de Datos
 
-Antes de realizar el análisis se realizaron varios pasos de preparación:
+Antes de realizar el análisis se llevaron a cabo varios pasos de
+preparación:
 
--   Importación del dataset desde un archivo JSON.
--   Exploración inicial de la estructura del dataset.
--   Verificación de tipos de datos.
--   Conversión de la columna **TotalCharges** a tipo numérico.
--   Identificación y tratamiento de valores faltantes.
--   Eliminación de registros duplicados.
--   Creación de una nueva variable **Cuentas_Diarias** a partir de los
-    cargos mensuales.
--   Estandarización de algunas variables categóricas.
+-   Importación del dataset original en formato JSON
+-   Exploración de la estructura del dataset
+-   Corrección de tipos de datos
+-   Tratamiento de valores faltantes
+-   Eliminación de duplicados
+-   Eliminación de variables irrelevantes como `customerID`
+-   Creación de nuevas variables como `Cuentas_Diarias`
+-   Transformación de variables categóricas mediante **One-Hot
+    Encoding**
 
-Estos pasos permitieron obtener un dataset consistente y listo para el
-análisis.
+Estos pasos permitieron obtener un dataset limpio y listo para el
+análisis predictivo.
 
 ------------------------------------------------------------------------
 
-# 📈 Análisis Exploratorio de Datos
+# 📈 Análisis Exploratorio de Datos (EDA)
 
-El análisis exploratorio permitió comprender mejor la distribución de
-las variables y su relación con la evasión de clientes.
+El análisis exploratorio permitió identificar patrones importantes
+asociados con la cancelación.
 
-Se analizaron tres aspectos principales:
+### Distribución de la cancelación
 
-### Distribución de la evasión
+Aproximadamente:
 
-Resultados aproximados:
+-   73% de los clientes permanecen
+-   27% de los clientes cancelan
 
--   **73% de los clientes permanecen**
--   **27% de los clientes cancelan**
+Esto indica un **desbalance moderado**, pero suficiente para entrenar
+modelos predictivos.
 
-Esto indica que aproximadamente **1 de cada 4 clientes abandona el
-servicio**.
+### Variables categóricas relevantes
 
-### Variables categóricas analizadas
+El análisis mostró que la cancelación está relacionada con:
 
--   Género
 -   Tipo de contrato
 -   Método de pago
--   Servicio de internet
--   Soporte técnico
+-   Servicios adicionales
+-   Tipo de servicio de internet
 
-### Variables numéricas analizadas
+Los clientes con **contrato mensual** presentan mayor probabilidad de
+cancelar.
 
--   Tenure
--   MonthlyCharges
--   TotalCharges
--   Cuentas_Diarias
+### Variables numéricas relevantes
 
-El análisis mostró diferencias claras entre clientes que cancelan y los
-que permanecen.
+Las variables numéricas también revelaron patrones importantes:
 
-------------------------------------------------------------------------
-
-# 📊 Visualizaciones
-
-Durante el análisis se generaron gráficos como:
-
--   Distribución de evasión de clientes
--   Evasión por tipo de contrato
--   Evasión por método de pago
--   Evasión por servicio de internet
--   Comparación de variables numéricas según evasión
-
-Estas visualizaciones permiten identificar patrones importantes en los
-datos.
+-   Clientes con **menor antigüedad (tenure)** cancelan más.
+-   Los clientes que cancelan suelen tener **menor gasto total**.
+-   Los cargos mensuales altos pueden aumentar el riesgo de cancelación.
 
 ------------------------------------------------------------------------
 
-# 💡 Insights Principales
+# 🤖 Preparación para Machine Learning
 
--   Aproximadamente **26‑27% de los clientes cancelan el servicio**.
--   Los **contratos mensuales presentan mayor tasa de evasión**.
--   Los clientes con **menor antigüedad** tienden a cancelar más.
--   Algunos **métodos de pago muestran mayor relación con la evasión**.
--   El nivel de **gasto mensual puede influir en la cancelación**.
+Antes de entrenar los modelos se realizaron varios pasos:
 
-------------------------------------------------------------------------
+-   Eliminación de variables irrelevantes
+-   Transformación de variables categóricas a numéricas
+-   Evaluación del desbalance de clases
+-   División del dataset en entrenamiento y prueba
 
-# 🚀 Recomendaciones Estratégicas
+Se utilizó una división estándar:
 
-A partir del análisis se sugieren las siguientes acciones:
-
--   Incentivar **contratos a largo plazo**.
--   Crear **programas de fidelización para nuevos clientes**.
--   Evaluar estrategias de precios para planes con cargos altos.
--   Fortalecer el **soporte técnico y atención al cliente**.
--   Implementar modelos predictivos para detectar clientes con riesgo de
-    evasión.
+80% entrenamiento\
+20% prueba
 
 ------------------------------------------------------------------------
 
-# ⚠ Posibles Problemas y Soluciones
+# 🤖 Modelos Predictivos
 
-### Error al convertir valores numéricos
+Se desarrollaron dos modelos principales:
 
-pd.to_numeric(columna, errors='coerce')
+### Regresión Logística
 
-### Valores faltantes en TotalCharges
+Este modelo permite interpretar cómo cada variable afecta la
+probabilidad de cancelación.
 
-df\['TotalCharges'\] =
-df\['TotalCharges'\].fillna(df\['TotalCharges'\].median())
+Se aplicó **normalización** para evitar que variables con mayor escala
+influyan más en el modelo.
 
-------------------------------------------------------------------------
+### Árbol de Decisión
 
-# 🤝 Contribuciones
+Este modelo permite capturar relaciones no lineales entre las variables.
 
-Las contribuciones son bienvenidas.\
-Puedes contribuir de las siguientes formas:
-
--   Reportando problemas (issues)
--   Proponiendo mejoras
--   Enviando pull requests
+Los árboles de decisión no requieren normalización, ya que funcionan
+mediante reglas de división de datos.
 
 ------------------------------------------------------------------------
 
-# 📄 Licencia
+# 📊 Evaluación de Modelos
 
-Este proyecto se comparte con fines educativos y de análisis de datos.
+Los modelos fueron evaluados utilizando las siguientes métricas:
+
+-   Accuracy
+-   Precision
+-   Recall
+-   F1-score
+-   Matriz de Confusión
+
+Estas métricas permiten evaluar no solo la exactitud general, sino
+también la capacidad del modelo para identificar correctamente a los
+clientes que cancelan.
+
+------------------------------------------------------------------------
+
+# 🔎 Variables más relevantes para la cancelación
+
+A partir del análisis de coeficientes e importancia de variables se
+identificaron factores clave.
+
+### Variables asociadas con mayor cancelación
+
+-   Contrato mensual
+-   Cargos mensuales elevados
+-   Falta de soporte técnico
+-   Falta de seguridad en línea
+-   Método de pago electrónico
+
+### Variables asociadas con menor cancelación
+
+-   Mayor antigüedad del cliente
+-   Contratos de largo plazo
+-   Servicios adicionales activos
+-   Mayor gasto acumulado
+
+------------------------------------------------------------------------
+
+# 💡 Insights del negocio
+
+Los resultados indican que la cancelación está fuertemente relacionada
+con:
+
+1.  Tipo de contrato\
+2.  Antigüedad del cliente\
+3.  Costo del servicio\
+4.  Servicios complementarios
+
+Los clientes nuevos con contratos mensuales presentan mayor riesgo de
+cancelación.
+
+------------------------------------------------------------------------
+
+# 🚀 Estrategias de Retención
+
+Basado en el análisis realizado, se proponen las siguientes estrategias:
+
+### Incentivar contratos de largo plazo
+
+Ofrecer beneficios o descuentos para clientes que migren a contratos
+anuales.
+
+### Retención temprana
+
+Implementar programas de fidelización para clientes nuevos.
+
+### Optimización de precios
+
+Revisar planes con cargos elevados para mejorar la percepción de valor.
+
+### Promoción de servicios adicionales
+
+Servicios como soporte técnico y seguridad en línea ayudan a reducir la
+cancelación.
+
+------------------------------------------------------------------------
+
+# ▶ Cómo Ejecutar el Proyecto
+
+1.  Clonar el repositorio
+
+git clone https://github.com/Almarante12/TelecomX-Churn-Analysis.git
+
+2.  Instalar dependencias
+
+pip install pandas numpy matplotlib seaborn scikit-learn
+
+3.  Abrir el notebook
+
+TelecomX_Analysis.ipynb
+
+y ejecutar las celdas en Google Colab o Jupyter Notebook.
 
 ------------------------------------------------------------------------
 
 # 👨‍💻 Autor
 
-Proyecto desarrollado como parte de un ejercicio de **Análisis de Datos
-enfocado en evasión de clientes (Churn Analysis)** utilizando Python.
-
-git clone https://github.com/Almarante12/TelecomX-Churn-Analysis.git
-
+Proyecto desarrollado como parte de un análisis de datos enfocado en la
+**predicción de cancelación de clientes (Churn Prediction)** utilizando
+técnicas de Machine Learning.
